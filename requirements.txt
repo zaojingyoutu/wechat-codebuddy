@@ -1,0 +1,5 @@
+# 微信-WorkBuddy 网关 依赖
+# 媒体加解密优先用 cryptography；缺失时 weixin_client.py 会回退到内置纯 Python 实现。
+# qrcode 用于 /wxpair 扫码绑定：把 get_bot_qrcode 返回的 URL 生成二维码图。
+cryptography>=41.0.0
+qrcode>=7.4

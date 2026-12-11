@@ -1,0 +1,18 @@
+[Unit]
+Description=WeChat-WorkBuddy Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 改成你的用户名和安装路径
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/apps/wechat-workbuddy-gateway
+Environment=HOME=/home/YOUR_USER
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /home/YOUR_USER/apps/wechat-workbuddy-gateway/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

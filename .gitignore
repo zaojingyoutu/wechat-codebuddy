@@ -1,0 +1,41 @@
+# 微信凭证（含 bot token，绝不分发）
+state/.env
+
+# 绑定结果（含 bot_token / user_id）
+state/wxpair/
+state/pairing/
+
+# 游标 / 上下文 / 待发队列 / 媒体
+state/weixin/
+state/pending/
+state/media/
+state/*.lock
+gateway.pid
+gateway.log
+monitor.log
+
+# 运行时状态文件（含 pid / 消息 key / 游标，用户运行时自动生成）
+state/worker.json
+state/running.json
+state/done-keys.json
+state/last-exit.json
+state/ref-msg-store.json
+state/*.context-tokens.json
+
+# 登录 daemon 状态
+state/wblogin/
+
+# 模型选择（本地状态）
+state/model.json
+
+# 网关内部记忆（含 bot_id 等个人信息，不分发）
+MEMORY.md
+
+# 本机绝对路径的运行产物
+*.log
+*.pid
+__pycache__/
+*.pyc
+
+# 二维码图片
+*.png
