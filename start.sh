@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 微信-WorkBuddy 网关 一键启动
+# 微信-CodeBuddy 网关 一键启动
 # 新用户：bash start.sh  → 终端出二维码 → 微信扫码 → 微信自动收到 WorkBuddy 登录链接 → 点链接登录 → 聊天
 # 已绑定：bash start.sh  → 直接启动网关
 # Ctrl+C 停止整个流程。
@@ -38,7 +38,7 @@ banner() {
     echo "${C}${B}"
     cat <<'BANNER'
   ┌─────────────────────────────────────┐
-  │   微信 · WorkBuddy 网关              │
+  │   微信 · CodeBuddy 网关              │
   │   微信扫码绑定 → WorkBuddy 后端对话   │
   └─────────────────────────────────────┘
 BANNER
