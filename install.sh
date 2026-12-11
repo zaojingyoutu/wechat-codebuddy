@@ -71,13 +71,13 @@ fi
 echo ""
 echo "[4/6] 安装 Python 依赖"
 if [ -f requirements.txt ]; then
-    # 国内加速：用清华源
-    pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
-    pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
-    pip3 install -r requirements.txt 2>/dev/null || pip install -r requirements.txt
-    # PEP 668 系统（Python 3.11+ / Debian 12+ / Ubuntu 23.04+）禁止全局 pip，需加参数
-    if ! python3 -c "import cryptography, qrcode" 2>/dev/null; then
-        echo "  ℹ️  检测到 PEP 668 限制或依赖未装齐，改用 --break-system-packages 重试…"
+    # 国内加速：用清华源；PEP 668 系统（Python3.11+/Debian12+/Ubuntu23.04+）禁止全局 pip，失败后自动重试 --break-system-packages
+    if pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null; then
+        :
+    elif pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null; then
+        :
+    else
+        echo "  ℹ️  普通安装失败（可能 PEP 668 限制），改用 --break-system-packages 重试…"
         pip3 install --break-system-packages -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
         pip install --break-system-packages -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
         pip3 install --break-system-packages -r requirements.txt 2>/dev/null || \
