@@ -1,8 +1,8 @@
-# 微信-WorkBuddy 网关
+# wechat-codebuddy
 
-**一条命令，把微信变成 WorkBuddy（腾讯 CodeBuddy CLI，多模型 AI 编程助手）的聊天入口。**
+**在微信里直接用腾讯 CodeBuddy（混元/DeepSeek/GLM/Kimi 等免费模型）—— 扫码绑定，一条命令部署，跑在你自己设备上。**
 
-微信发消息 → WorkBuddy 后端（混元/DeepSeek/GLM/Kimi 等 17 个模型）→ 结果回微信。
+微信发消息 → CodeBuddy 后端（17 个模型可选）→ 结果回微信。
 
 ---
 
@@ -16,7 +16,7 @@ bash <(curl -fsSL https://github.com/zaojingyoutu/wechat-codebuddy/releases/down
 
 ```bash
 git clone https://github.com/zaojingyoutu/wechat-codebuddy.git
-cd wechat-workbuddy-gateway
+cd wechat-codebuddy
 bash run.sh
 ```
 
@@ -116,7 +116,7 @@ bash run.sh
 ## 5. 文件结构
 
 ```
-wechat-workbuddy-gateway/
+wechat-codebuddy/
 ├── run.sh                   # ★★ 唯一用户入口（装依赖+绑定+起网关，一条命令）
 ├── install.sh               # 内部安装脚本（run.sh 自动调用）
 ├── start.sh                 # 内部启动脚本（备用）
@@ -136,7 +136,7 @@ wechat-workbuddy-gateway/
 │   ├── wxpair/              # 扫码绑定状态（qrcode.png 等）
 │   └── pending/             # 待发消息
 └── deploy/
-    └── wechat-workbuddy-gateway.service   # systemd unit（可选）
+    └── wechat-codebuddy.service   # systemd unit（可选）
 ```
 
 ★ 是关键文件。
@@ -258,12 +258,12 @@ CodeBuddy CLI 登录是 **URL 回调型，不是二维码**：
 ```bash
 crontab -e
 # 加一行：
-*/5 * * * * /bin/bash $HOME/apps/wechat-workbuddy-gateway/monitor.sh
+*/5 * * * * /bin/bash $HOME/apps/wechat-codebuddy/monitor.sh
 ```
 
 `monitor.sh` 每 5 分钟检查 `main.py`，没有就拉起（不停 worker）。
 
-**systemd**（有 systemd 的环境）：见 `deploy/wechat-workbuddy-gateway.service`。
+**systemd**（有 systemd 的环境）：见 `deploy/wechat-codebuddy.service`。
 
 ---
 

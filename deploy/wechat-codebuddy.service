@@ -1,5 +1,5 @@
 [Unit]
-Description=WeChat-WorkBuddy Gateway
+Description=WeChat CodeBuddy Gateway
 After=network-online.target
 Wants=network-online.target
 
@@ -7,10 +7,10 @@ Wants=network-online.target
 Type=simple
 # 改成你的用户名和安装路径
 User=YOUR_USER
-WorkingDirectory=/home/YOUR_USER/apps/wechat-workbuddy-gateway
+WorkingDirectory=/home/YOUR_USER/apps/wechat-codebuddy
 Environment=HOME=/home/YOUR_USER
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/python3 /home/YOUR_USER/apps/wechat-workbuddy-gateway/main.py
+ExecStart=/usr/bin/python3 /home/YOUR_USER/apps/wechat-codebuddy/main.py
 Restart=always
 RestartSec=10
 
