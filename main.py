@@ -1432,10 +1432,24 @@ def start_wb_login_watcher(env, tokens):
 
 
 def announce(env, tokens, reason, jobs):
+    # 限频：短时间内频繁重启时，只发一条恢复通知，避免轰炸。
+    # 若有未完成任务需告知（结果即将发出），则不受限频限制，保证用户能收到结果。
+    now = time.time()
+    throttle_file = state_home() / "last-notice.json"
+    last = read_json(throttle_file) or {}
+    pending = [job for job in jobs if not job.get("suppress_reply") and job.get("phase") != "dropped"]
+    has_result = any(job.get("phase") == "reply" and job.get("ready_reply") for job in pending)
+    last_ts = float(last.get("ts") or 0)
+    quiet_secs = 900  # 15 分钟内的重复重启不再发通知
+    if last_ts and (now - last_ts) < quiet_secs and not has_result:
+        log.info("restart notice throttled (last %.0fs ago, reason=%s), skip", now - last_ts, reason)
+        atomic_write(throttle_file, {"ts": now, "reason": reason, "throttled": True})
+        return
     text = restart_text(reason, jobs)
     targets = notice_targets(env, jobs)
     for user_id in targets:
         deliver(env, user_id, text, tokens.get(user_id) or "")
+    atomic_write(throttle_file, {"ts": now, "reason": reason})
     log.info("restart notice users=%s jobs=%s reason=%s", len(targets), len(jobs), reason)
 
 

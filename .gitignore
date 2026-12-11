@@ -19,6 +19,7 @@ state/worker.json
 state/running.json
 state/done-keys.json
 state/last-exit.json
+state/last-notice.json
 state/ref-msg-store.json
 state/*.context-tokens.json
 

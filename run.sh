@@ -13,7 +13,7 @@ if [ ! -t 0 ]; then
     mkdir -p "$FIXED_DIR"
     cd "$FIXED_DIR"
     if [ ! -d .git ]; then
-        git clone --depth=1 https://github.com/zaojingyoutu/wechat-workbuddy-gateway.git .
+        git clone --depth=1 https://github.com/zaojingyoutu/wechat-codebuddy.git .
     fi
     # 找到 run.sh 所在目录（可能是子目录）
     if [ -f run.sh ]; then

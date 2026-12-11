@@ -9,13 +9,13 @@
 ## 🚀 最快上手（一行命令）
 
 ```bash
-bash <(curl -fsSL https://github.com/zaojingyoutu/wechat-workbuddy-gateway/releases/download/v1.0/run.sh)
+bash <(curl -fsSL https://github.com/zaojingyoutu/wechat-codebuddy/releases/download/v1.0/run.sh)
 ```
 
 或 git clone：
 
 ```bash
-git clone https://github.com/zaojingyoutu/wechat-workbuddy-gateway.git
+git clone https://github.com/zaojingyoutu/wechat-codebuddy.git
 cd wechat-workbuddy-gateway
 bash run.sh
 ```
