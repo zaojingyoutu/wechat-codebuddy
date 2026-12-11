@@ -8,7 +8,7 @@ set -eu
 # 支持 curl | bash：若 stdin 是管道，则克隆到固定目录
 if [ ! -t 0 ]; then
     # 管道模式：下载完整仓库到固定位置
-    FIXED_DIR="$HOME/apps/wechat-workbuddy-gateway"
+    FIXED_DIR="$HOME/apps/wechat-codebuddy"
     echo "🔄 检测到管道模式，克隆项目到 $FIXED_DIR …"
     mkdir -p "$FIXED_DIR"
     cd "$FIXED_DIR"
@@ -18,8 +18,8 @@ if [ ! -t 0 ]; then
     # 找到 run.sh 所在目录（可能是子目录）
     if [ -f run.sh ]; then
         PROJECT="$FIXED_DIR"
-    elif [ -f wechat-workbuddy-gateway/run.sh ]; then
-        PROJECT="$FIXED_DIR/wechat-workbuddy-gateway"
+    elif [ -f wechat-codebuddy/run.sh ]; then
+        PROJECT="$FIXED_DIR/wechat-codebuddy"
         cd "$PROJECT"
     else
         echo "❌ 克隆后找不到 run.sh" >&2; exit 1

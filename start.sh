@@ -7,7 +7,7 @@ set -eu
 
 # 支持 curl | bash：若 stdin 是管道，则克隆到固定目录
 if [ ! -t 0 ]; then
-    FIXED_DIR="$HOME/apps/wechat-workbuddy-gateway"
+    FIXED_DIR="$HOME/apps/wechat-codebuddy"
     echo "🔄 检测到管道模式，克隆项目到 $FIXED_DIR …"
     mkdir -p "$FIXED_DIR"
     cd "$FIXED_DIR"
@@ -16,8 +16,8 @@ if [ ! -t 0 ]; then
     fi
     if [ -f start.sh ]; then
         PROJECT="$FIXED_DIR"
-    elif [ -f wechat-workbuddy-gateway/start.sh ]; then
-        PROJECT="$FIXED_DIR/wechat-workbuddy-gateway"
+    elif [ -f wechat-codebuddy/start.sh ]; then
+        PROJECT="$FIXED_DIR/wechat-codebuddy"
         cd "$PROJECT"
     else
         echo "❌ 克隆后找不到 start.sh" >&2; exit 1

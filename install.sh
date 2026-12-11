@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 微信-WorkBuddy 网关 一键安装脚本
-# 项目：~/apps/wechat-workbuddy-gateway
+# 项目：~/apps/wechat-codebuddy
 # 作用：装 CodeBuddy CLI（WorkBuddy 后端）+ Python 依赖 + 初始化 state/.env
 # 说明：微信接入（二维码配对）由网关 main.py 复用原微信网关机制，本脚本只准备后端和依赖。
 
