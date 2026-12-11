@@ -75,7 +75,19 @@ if [ -f requirements.txt ]; then
     pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
     pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
     pip3 install -r requirements.txt 2>/dev/null || pip install -r requirements.txt
-    echo "  ✅ Python 依赖已装"
+    # PEP 668 系统（Python 3.11+ / Debian 12+ / Ubuntu 23.04+）禁止全局 pip，需加参数
+    if ! python3 -c "import cryptography, qrcode" 2>/dev/null; then
+        echo "  ℹ️  检测到 PEP 668 限制或依赖未装齐，改用 --break-system-packages 重试…"
+        pip3 install --break-system-packages -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
+        pip install --break-system-packages -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple 2>/dev/null || \
+        pip3 install --break-system-packages -r requirements.txt 2>/dev/null || \
+        pip install --break-system-packages -r requirements.txt
+    fi
+    if python3 -c "import cryptography, qrcode" 2>/dev/null; then
+        echo "  ✅ Python 依赖已装"
+    else
+        echo "  ⚠️  Python 依赖没装齐（cryptography/qrcode 缺失）。网关仍可运行：cryptography 有内置纯 Python 回退，qrcode 仅在 /wxpair 扫码绑定需要。"
+    fi
 else
     echo "  ⚠️  没有 requirements.txt，跳过"
 fi

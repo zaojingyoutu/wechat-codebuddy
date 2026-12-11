@@ -9,16 +9,18 @@
 ## 🚀 最快上手（一行命令）
 
 ```bash
-bash <(curl -fsSL https://github.com/zaojingyoutu/wechat-codebuddy/releases/download/v1.0/run.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/zaojingyoutu/wechat-codebuddy/master/run.sh)
 ```
 
-或 git clone：
+> 如果你的网络访问不了 raw.githubusercontent.com，用 git clone 方式：
 
 ```bash
 git clone https://github.com/zaojingyoutu/wechat-codebuddy.git
 cd wechat-codebuddy
 bash run.sh
 ```
+
+> 两种方式跑同一份 run.sh：clone 下载 → 装依赖（Node 18+ / CodeBuddy CLI ~408MB / Python qrcode/cryptography）→ 出二维码扫码 → 推 WorkBuddy 登录链接 → 起网关。
 
 跑完自动完成：
 
